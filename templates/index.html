@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pronostici Calcio</title>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:Arial;
+margin:0;
+padding:10px;
+}
+
+h1{
+text-align:center;
+color:#00ff88;
+font-size:28px;
+}
+
+button{
+width:100%;
+padding:16px;
+font-size:20px;
+font-weight:bold;
+background:#00aa55;
+color:white;
+border:none;
+border-radius:12px;
+margin-top:10px;
+margin-bottom:15px;
+}
+
+button:hover{
+background:#00cc66;
+}
+
+.info{
+background:#222;
+padding:12px;
+border-radius:10px;
+margin-bottom:15px;
+text-align:center;
+font-weight:bold;
+}
+
+.tabella{
+overflow-x:auto;
+background:#222;
+border-radius:10px;
+padding:5px;
+}
+
+table{
+border-collapse:collapse;
+min-width:1200px;
+width:100%;
+font-size:14px;
+}
+
+th{
+background:#00994d;
+padding:10px;
+position:sticky;
+top:0;
+}
+
+td{
+padding:8px;
+border-bottom:1px solid #333;
+}
+
+tr:nth-child(even){
+background:#1a1a1a;
+}
+
+tr:hover{
+background:#333;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>⚽ Pronostici Calcio</h1>
+
+<form method="post">
+
+<button type="submit">
+🔄 AGGIORNA PRONOSTICI
+</button>
+
+</form>
+
+<div class="info">
+{{ messaggio }}
+</div>
+
+<div class="tabella">
+
+<table>
+
+<tr>
+
+{% for colonna in colonne %}
+<th>{{ colonna }}</th>
+{% endfor %}
+
+</tr>
+
+{% for riga in righe %}
+
+<tr>
+
+{% for cella in riga %}
+<td>{{ cella }}</td>
+{% endfor %}
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>
